@@ -14,6 +14,20 @@
         </PackageReference>
     </ItemGroup>
 
+    <PropertyGroup Condition="'$(MSBuildProjectFullPath)' == '$(MSBuildThisFileDirectory)source\external\UI.WPF\source\iNKORE.UI.WPF\iNKORE.UI.WPF.csproj'">
+        <TargetFrameworks>net11.0-windows</TargetFrameworks>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows10.0.18362.0' and '@(PackageReference->WithMetadataValue('Identity', 'iNKORE.UI.WPF'))' != ''">
+        <PackageReference Remove="iNKORE.UI.WPF" />
+        <ProjectReference Include="$(MSBuildThisFileDirectory)source\external\UI.WPF\source\iNKORE.UI.WPF\iNKORE.UI.WPF.csproj" />
+    </ItemGroup>
+
+    <Target Name="CheckResourceEmbedderHost" BeforeTargets="CoreCompile"
+            Condition="'$(MSBuildRuntimeType)' == 'Core' and $(NETCoreSdkVersion.StartsWith('11.')) and '@(PackageReference->WithMetadataValue('Identity', 'Resource.Embedder'))' != ''">
+        <Error Text="Resource.Embedder produces incompatible assemblies with the .NET 11 SDK's dotnet build host. Rebuild using Visual Studio MSBuild instead." />
+    </Target>
+
     <!--
         Projects that hand-write their assembly attributes (GenerateAssemblyInfo=false) opt in with
         GenerateVersionAttributes=true to get the version attributes from $(Version) instead.

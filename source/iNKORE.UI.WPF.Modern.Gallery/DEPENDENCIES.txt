@@ -1,0 +1,8 @@
+iNKORE.UI.WPF
+Copyright iNKORE Studios and contributors.
+Licensed under the GNU Lesser General Public License, version 2.1 or later.
+See iNKORE.UI.WPF.LICENSE.txt.
+
+This distribution builds the unmodified upstream v1.2.8 source for .NET 11.
+Source: https://github.com/iNKORE-NET/UI.WPF/tree/5175f72906ce6770e98a33f91740c8120c6eda21
+Build configuration: https://github.com/iNKORE-NET/UI.WPF.Modern

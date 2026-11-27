@@ -1,0 +1,3 @@
+[submodule "source/external/UI.WPF"]
+	path = source/external/UI.WPF
+	url = https://github.com/iNKORE-NET/UI.WPF.git

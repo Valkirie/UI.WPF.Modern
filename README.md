@@ -82,6 +82,12 @@ welcome your help!
 
 - This project is named `iNKORE.UI.WPF.Modern`. You can call it as `iUWM` for short if convenient. FYI, iNKORE is the name of the studio (company) that maintains this project. THIS PROJECT is **NOT** called ~~iNKORE~~, ~~iNKORE UI~~, or anything else.
 
+## Building from source
+
+Install the .NET 11 SDK and initialize the pinned dependency with `git submodule update --init --recursive`, then rebuild `iNKORE.UI.WPF.Modern.sln` with Visual Studio MSBuild. Rebuild rather than an incremental build when switching from the NuGet dependency, so stale output DLLs are replaced. The .NET 11 targets build `iNKORE.UI.WPF.dll` from the upstream 1.2.8 source; the .NET 6 and .NET Framework targets continue to use its NuGet package. The resource converter also retains its .NET Framework target for Visual Studio-compatible resx output.
+
+Use Visual Studio MSBuild: the current Resource.Embedder task produces incompatible embedded resources when run by `dotnet build` with the .NET 11 SDK. The existing NuGet package still contains the .NET 6 and .NET Framework builds and uses the published `iNKORE.UI.WPF` dependency. The .NET 11 source-built DLLs are available in the Gallery output, not in that package.
+
 ## 🙋🏻‍♂️ Contribution
 
 - Want to contribute? The team encourages community feedback and contributions. If the project is not working properly, please file a report. We welcome any issues and pull requests submitted on GitHub following our contribution guidelines.

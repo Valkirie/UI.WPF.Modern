@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
 
     <PropertyGroup>
-        <TargetFrameworks>net6.0-windows10.0.18362.0;net452</TargetFrameworks>
+        <TargetFrameworks>net11.0-windows10.0.18362.0;net6.0-windows10.0.18362.0;net452</TargetFrameworks>
         <UseWPF>true</UseWPF>
         <NeutralLanguage>en-US</NeutralLanguage>
         <IsPackable>true</IsPackable>
@@ -71,7 +71,7 @@
     </ItemGroup>
 
     <!-- Set in a target because PackageVersion isn't defined yet when this file is evaluated. -->
-    <Target Name="SetNuspecProperties" BeforeTargets="GenerateNuspec">
+    <Target Name="SetNuspecProperties" BeforeTargets="_GetOutputItemsFromPack;GenerateNuspec">
         <PropertyGroup>
             <NuspecProperties>$(NuspecProperties);version=$(PackageVersion)</NuspecProperties>
             <NuspecProperties>$(NuspecProperties);configuration=$(Configuration)</NuspecProperties>
